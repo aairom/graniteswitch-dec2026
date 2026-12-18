@@ -1,0 +1,30 @@
+{
+  "_note": "Planning estimates, NOT upstream-published minimums. Weights are about 2 bytes per parameter in bfloat16; min_vram_gb_per_gpu adds headroom for KV cache, CUDA graphs and the adapters. Validate on your hardware with `gs_cuda.preflight` and a real load. Base model names come from tutorials/PREREQUISITES.md in the Granite Switch repository.",
+  "profiles": {
+    "3b-single-gpu": {
+      "base_model": "ibm-granite/granite-4.1-3b",
+      "tensor_parallel": 1,
+      "min_vram_gb_per_gpu": 16,
+      "max_model_len": 8192,
+      "gpu_memory_utilization": 0.85,
+      "notes": "Development and demos on a single 16 to 24 GB GPU."
+    },
+    "8b-single-gpu": {
+      "base_model": "ibm-granite/granite-4.1-8b",
+      "tensor_parallel": 1,
+      "min_vram_gb_per_gpu": 24,
+      "max_model_len": 8192,
+      "gpu_memory_utilization": 0.90,
+      "default_checkpoint": "ibm-granite/granite-switch-4.1-8b-preview",
+      "notes": "Production-style single GPU; the vLLM and Mellea tutorials use 8B."
+    },
+    "30b-multi-gpu": {
+      "base_model": "ibm-granite/granite-4.1-30b",
+      "tensor_parallel": 2,
+      "min_vram_gb_per_gpu": 48,
+      "max_model_len": 8192,
+      "gpu_memory_utilization": 0.90,
+      "notes": "About 60 GB of bf16 weights, split over two GPUs by tensor parallelism."
+    }
+  }
+}

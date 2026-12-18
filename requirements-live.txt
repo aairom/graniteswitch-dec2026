@@ -1,0 +1,3 @@
+# Optional: only needed for MODE=live (client side). The Granite Switch model itself runs on a
+# CUDA GPU server with `pip install "granite-switch[vllm]"`; it is NOT installed here.
+mellea

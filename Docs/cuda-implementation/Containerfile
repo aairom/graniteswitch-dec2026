@@ -1,0 +1,33 @@
+# syntax=docker/dockerfile:1
+# Granite Switch serving image for NVIDIA GPUs (works with Podman and Docker).
+#
+# Multi-stage: the build stage owns pip, the final stage holds only the installed packages and a
+# non-root user. Build (HEALTHCHECK needs the docker image format under Podman):
+#   podman build --format docker -t granite-switch-cuda -f Containerfile .
+# Run (GPU access is granted at run time, not baked in):
+#   podman run --rm --device nvidia.com/gpu=all -p 8000:8000 -v "$PWD/models:/models:ro" \
+#     granite-switch-cuda --model /models/my-granite-switch
+#   (Docker: --gpus all)
+#
+# The vLLM base image tag is pinned to the 0.32 line that Granite Switch supports (>=0.26,<0.33).
+# Verify the tag on Docker Hub (vllm/vllm-openai) before use; pick the cuNNN variant matching your driver.
+
+FROM vllm/vllm-openai:v0.32.0 AS build
+ARG GRANITE_SWITCH_SPEC=granite-switch
+RUN pip install --no-cache-dir --target /opt/gsw "${GRANITE_SWITCH_SPEC}"
+
+FROM vllm/vllm-openai:v0.32.0
+# Granite Switch registers itself with vLLM through the `vllm.general_plugins` entry points,
+# so putting it on PYTHONPATH is enough.
+COPY --from=build /opt/gsw /opt/gsw
+ENV PYTHONPATH=/opt/gsw \
+    HF_HOME=/models/.hf-cache
+# Models and caches live on a mounted volume, owned by an unprivileged user.
+RUN useradd --uid 10001 --create-home gsw && mkdir -p /models && chown gsw /models
+USER gsw
+EXPOSE 8000
+# vLLM answers GET /health once the model is loaded; loading a large checkpoint can take minutes.
+HEALTHCHECK --interval=30s --timeout=5s --start-period=600s --retries=3 \
+  CMD python -c "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=4).status == 200 else 1)"
+# Arguments after the image name are passed to the vLLM server (same flags as scripts/cuda-serve.sh prints).
+CMD ["--dtype", "bfloat16", "--max-model-len", "8192", "--logprobs-mode", "raw_logprobs", "--host", "0.0.0.0", "--port", "8000"]
