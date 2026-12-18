@@ -23,7 +23,7 @@ scripts/start.sh                                      # prints the URL (default 
 .venv/bin/python cli.py all                           # or run all demos in the terminal
 ```
 
-More in [`Docs/Quickstart.md`](Docs/Quickstart.md); design in [`Docs/Architecture.md`](Docs/Architecture.md). A self-contained, end-user overview page (open it in any browser, no network needed) is in [`Docs/granite-switch-overview.html`](Docs/granite-switch-overview.html).
+More in [`Docs/Quickstart.md`](Docs/Quickstart.md); design in [`Docs/Architecture.md`](Docs/Architecture.md). A self-contained, end-user overview page (open it in any browser, no network needed) is in [`Docs/granite-switch-overview.html`](Docs/granite-switch-overview.html). The developer-oriented [`Docs/granite-switch-technical-documentation.html`](Docs/granite-switch-technical-documentation.html) (architecture diagrams, highlighted code excerpts, CUDA adaptation guide) is generated from the real sources with `.venv/bin/python Docs/tools/build_docs.py`; the CUDA code lives in [`Docs/cuda-implementation/`](Docs/cuda-implementation/README.md).
 
 ## Architecture
 
@@ -80,7 +80,7 @@ Live mode could not be validated against a real GPU server in this environment. 
 ## Tests
 
 ```bash
-bash tests/run_tests.sh        # 84 tests, offline
+bash tests/run_tests.sh        # 149 tests, offline
 bash .bob/skills/test-gate/scripts/run_tests.sh .
 ```
 

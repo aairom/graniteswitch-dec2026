@@ -145,4 +145,20 @@ Built on the `mcp` 2.x SDK (`MCPServer`, stdio). Each tool delegates to `ToolRun
 
 ## Testing strategy
 
-79 offline tests in `tests/`, one test file per module. Live HTTP paths use `httpx.MockTransport`, the Mellea paths use an injected fake, the MCP server is exercised in-process, and the Streamlit app runs headless with `AppTest`. A real GPU server was not available, so live mode is not integration-tested.
+149 offline tests in `tests/`, one test file per module (including the CUDA package helpers and the documentation builder). Live HTTP paths use `httpx.MockTransport`, the Mellea paths use an injected fake, the MCP server is exercised in-process, and the Streamlit app runs headless with `AppTest`. A real GPU server was not available, so live mode is not integration-tested.
+
+## Documentation pipeline and CUDA package
+
+`Docs/tools/build_docs.py` expands `Docs/tools/technical-documentation.template.html` into the self-contained `Docs/granite-switch-technical-documentation.html`. Python excerpts are located with `ast`, other excerpts by line range plus a text anchor, and Pygments highlights them at build time; the generated serve commands come from `gs_cuda.serve_plan`, and the test counts from `pytest --collect-only`. An unresolved placeholder or a moved anchor stops the build.
+
+```mermaid
+flowchart LR
+    T[template.html] --> B[build_docs.py]
+    S[source files] --> B
+    P[profiles.json / gs_cuda] --> B
+    C[pytest --collect-only] --> B
+    B --> H[granite-switch-technical-documentation.html]
+```
+
+`Docs/cuda-implementation/` holds the GPU-host material: `gs_cuda` (preflight, serve plan, benchmark client), a C++/CUDA example with a CPU reference, CMake files and a Containerfile. Granite Switch needs no custom CUDA to run; its GPU kernels ship upstream.
+

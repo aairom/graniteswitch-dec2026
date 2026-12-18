@@ -168,7 +168,7 @@
       <p class="lead">A hands-on demo of how Granite Switch routes requests, applies task-specific adapters and augments a frontier model, with no GPU, no cloud and no API key required.</p>
       <div class="badges">
         <span class="badge"><span class="dot amber"></span>Simulator mode active</span>
-        <span class="badge"><span class="dot"></span>84 / 84 tests passing</span>
+        <span class="badge"><span class="dot"></span>149 / 149 tests passing</span>
         <span class="badge">Offline-first</span>
         <span class="badge">Apache-2.0</span>
       </div>
@@ -459,12 +459,12 @@
 <section id="tests">
   <div class="wrap">
     <h2>Test coverage</h2>
-    <p class="sub">All 84 unit tests pass and every module has a test file, checked by the project's test gate. This counts tests per module. It is not a line-coverage percentage. <span class="tag meas">MEASURED</span></p>
+    <p class="sub">All 149 unit tests pass and every module has a test file, checked by the project's test gate. This counts tests per module. It is not a line-coverage percentage. <span class="tag meas">MEASURED</span></p>
     <div class="grid tests-grid">
       <div class="card" style="text-align:center">
-        <div class="big" style="color:var(--green)">84</div>
+        <div class="big" style="color:var(--green)">149</div>
         <div style="color:var(--muted);margin:4px 0 14px">tests passed, 0 failed</div>
-        <svg viewBox="0 0 120 120" width="150" role="img" aria-label="Test gate: 84 of 84 passing">
+        <svg viewBox="0 0 120 120" width="150" role="img" aria-label="Test gate: 149 of 149 passing">
           <circle cx="60" cy="60" r="48" fill="none" stroke="#e8ecf4" stroke-width="12"/>
           <circle cx="60" cy="60" r="48" fill="none" stroke="#198038" stroke-width="12" stroke-linecap="round" stroke-dasharray="301.6" stroke-dashoffset="0" transform="rotate(-90 60 60)"/>
           <path d="M42 62l12 12 24-26" fill="none" stroke="#198038" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
@@ -484,6 +484,8 @@
         <div class="row"><span>models, text</span><div class="meter"><div style="width:50%"></div></div><b>4+4</b></div>
         <div class="row"><span>backend, demos, factory, MCP, scenarios</span><div class="meter"><div style="width:37.5%"></div></div><b>3 ea</b></div>
         <div class="row"><span>app, io_utils</span><div class="meter"><div style="width:25%"></div></div><b>2 ea</b></div>
+        <div class="row"><span>CUDA package: preflight, serve_plan, bench_client, C++ reference</span><div class="meter"><div style="width:100%"></div></div><b>15+13+13+6</b></div>
+        <div class="row"><span>documentation builder</span><div class="meter"><div style="width:100%"></div></div><b>18</b></div>
       </div>
     </div>
     <p class="callout" style="margin-top:20px"><strong>Known limit.</strong> The live backend is tested with a mocked HTTP transport and a fake Mellea, because no GPU server was available. Treat your first live run as a verification step.</p>
